@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>小天天的个人网站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="小天天的个人网站——专业且有温度的个人形象展示平台，提供高质量内容创作、合作咨询与品牌共创服务。" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 自定义渐变背景和一些细节 */
+    .gradient-bg {
+      background: radial-gradient(circle at top left, #e9d5ff 0, transparent 40%),
+                  radial-gradient(circle at bottom right, #bfdbfe 0, transparent 40%),
+                  #0f172a;
+    }
+    
+    /* 背景图片轮播容器 */
+    .bg-carousel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .bg-carousel img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    
+    .bg-carousel img.active {
+      opacity: 1;
+    }
+    
+    /* 背景遮罩层，确保文字可读性 */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.75) 100%);
+      z-index: -1;
+    }
+
+    /* 标题旁照片轮播：竖版长方形 */
+    .hero-photo-carousel {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3/4;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+    .hero-photo-carousel img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+    .hero-photo-carousel img.active {
+      opacity: 1;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 relative">
+  <!-- 背景图片轮播 -->
+  <div class="bg-carousel">
+    <!-- 自定义背景图：替换 imgs/ 下的文件名即可 -->
+    <img src="imgs/Image_20260204203608_27_23.jpg" alt="背景1" class="bg-slide active" />
+    <img src="imgs/Image_20260204203609_28_23.jpg" alt="背景2" class="bg-slide" />
+    <img src="imgs/Image_20260204203611_29_23.jpg" alt="背景3" class="bg-slide" />
+  </div>
+  <!-- 背景遮罩层 -->
+  <div class="bg-overlay"></div>
+
+  <!-- 顶部导航 -->
+  <header class="border-b border-white/10 backdrop-blur sticky top-0 z-30 bg-slate-900/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-400 to-fuchsia-500 flex items-center justify-center text-sm font-bold">
+          小
+        </div>
+        <div>
+          <div class="text-sm uppercase tracking-[0.2em] text-slate-400">Personal Site</div>
+          <div class="text-lg font-semibold">小天天的个人网站</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm text-slate-300">
+        <a href="#about" class="hover:text-white transition">个人简介</a>
+        <a href="#testimonials" class="hover:text-white transition">用户评价</a>
+        <a href="#contact" class="hover:text-white transition">联系与合作</a>
+      </nav>
+      <a
+        href="https://v.douyin.com/oVArblSNuC0/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-white text-slate-900 px-4 py-2 text-sm font-medium shadow-lg shadow-indigo-500/30 hover:-translate-y-0.5 hover:shadow-xl transition"
+      >
+        前往抖音主页
+        <span class="text-xs text-slate-500">Douyin</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 pb-10 space-y-8 relative z-10">
+
+    <!-- Hero 区域：左侧文案 + 右侧清晰照片轮播 -->
+    <section class="min-h-[50vh] relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10 py-6">
+      <div class="space-y-6 flex-1 max-w-xl">
+        <p class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-slate-200 backdrop-blur-md">
+          高质量内容创作者 · 真实、有态度
+        </p>
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
+          小天天的个人网站
+        </h1>
+        <p class="text-slate-200/90 text-sm md:text-base leading-relaxed">
+          这里是小天天的个人网站，小天天是一名资深的照骗创作家，在2026年2月4日拥有7天的丰富抖音直播经验。
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="https://v.douyin.com/oVArblSNuC0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-500/40 hover:bg-indigo-400 hover:-translate-y-0.5 transition"
+          >
+            在抖音关注我
+          </a>
+        </div>
+      </div>
+
+      <!-- 标题旁清晰照片轮播（自定义图在 imgs/） -->
+      <div class="w-full lg:max-w-md flex-shrink-0">
+        <div class="hero-photo-carousel" id="hero-photo-carousel">
+          <img src="imgs/Image_20260204203608_27_23.jpg" alt="小天天" class="hero-photo-slide active" />
+          <img src="imgs/Image_20260204203609_28_23.jpg" alt="小天天" class="hero-photo-slide" />
+          <img src="imgs/Image_20260204203611_29_23.jpg" alt="小天天" class="hero-photo-slide" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 个人简介 -->
+    <section id="about" class="bg-slate-900/70 border border-white/10 rounded-2xl p-5 md:p-6 space-y-4">
+      <div>
+        <h2 class="text-2xl font-semibold mb-1">关于小天天</h2>
+      </div>
+
+      <div class="text-sm text-slate-100/90">
+        <p>
+          小天天是一个刚开始做直播的新人，剩下的主播啥也没说，所以是未知的。
+        </p>
+      </div>
+    </section>
+
+    <!-- 用户评价 -->
+    <section id="testimonials" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-semibold">粉丝评价</h2>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-white/10 bg-slate-900/70 p-4 flex flex-col gap-2">
+          <p class="text-slate-200/90 text-sm">
+            "我是挂着黑粉标签的真爱粉"
+          </p>
+          <div class="text-xs text-slate-400">
+            — 空城依旧
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-slate-900/70 p-4 flex flex-col gap-2">
+          <p class="text-slate-200/90 text-sm">
+            "我是喜欢截主播照片的真爱粉"
+          </p>
+          <div class="text-xs text-slate-400">
+            — 思念的秋
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 联系与合作 / 页脚上方 -->
+    <section id="contact" class="space-y-2">
+      <div class="rounded-2xl border border-indigo-400/40 bg-gradient-to-r from-indigo-500/40 via-sky-500/30 to-fuchsia-500/30 p-[1px]">
+        <div class="rounded-2xl bg-slate-900/80 px-5 py-5 md:px-6 md:py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold mb-1">联系</h2>
+          </div>
+          <div class="space-y-2 text-xs text-slate-100/90">
+            <div>
+              <span class="text-slate-400">微信联系渠道：</span> 主播没告诉我
+            </div>
+            <div>
+              <span class="text-slate-400">美照展示地：</span> 答应主播不随便暴露了
+            </div>
+            <a
+              href="https://v.douyin.com/oVArblSNuC0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full bg-white text-slate-900 px-5 py-2 text-xs font-medium shadow-md hover:-translate-y-0.5 transition"
+            >
+              立即前往抖音主页
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-white/10 bg-slate-950/80 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-slate-400">
+      <div>
+        © 竞壹 · 保留所有权利
+      </div>
+    </div>
+  </footer>
+
+  <!-- 背景轮播与年份脚本（不依赖框架） -->
+  <script>
+    // 背景图片轮播逻辑（自动切换，无需圆点）
+    (function () {
+      const bgSlides = document.querySelectorAll('.bg-slide');
+      if (!bgSlides.length) return;
+
+      const total = bgSlides.length;
+      let index = 0;
+
+      function updateBackground() {
+        bgSlides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+      }
+
+      setInterval(() => {
+        index = (index + 1) % total;
+        updateBackground();
+      }, 4000);
+
+      updateBackground();
+    })();
+
+    // 标题旁清晰照片轮播
+    (function () {
+      const slides = document.querySelectorAll('.hero-photo-slide');
+      if (!slides.length) return;
+
+      let idx = 0;
+      function update() {
+        slides.forEach((el, i) => el.classList.toggle('active', i === idx));
+      }
+      setInterval(function () {
+        idx = (idx + 1) % slides.length;
+        update();
+      }, 3500);
+      update();
+    })();
+  </script>
+</body>
+</html>
